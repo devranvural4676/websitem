@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>İlaçBarkod Takip</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>İlaçBarkod Takip</h1>
+      <span id="toplamRozet" class="badge">0 Kayıt</span>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Barkod Sorgula</h2>
+        <form id="aramaFormu" class="row">
+          <input
+            id="barkodInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="14"
+            placeholder="Örn: 8699546010123"
+            required
+          />
+          <button type="submit">Sorgula</button>
+        </form>
+        <div id="sonucKutusu" class="result">Barkod girip sorgulayın.</div>
+      </section>
+
+      <section class="card">
+        <h2>Yeni İlaç Kaydı</h2>
+        <form id="eklemeFormu" class="grid">
+          <input name="barkod" maxlength="14" placeholder="Barkod (8-14 hane)" required />
+          <input name="ad" placeholder="İlaç Adı" required />
+          <select name="tur">
+            <option value="Bitki İlacı">Bitki İlacı</option>
+            <option value="Veteriner İlacı">Veteriner İlacı</option>
+          </select>
+          <input name="stok" type="number" min="0" placeholder="Stok" required />
+          <input name="doz" placeholder="Doz bilgisi" required />
+          <input name="kisitli_saat" placeholder="Kısıtlı saatler (opsiyonel)" />
+          <input name="skt" type="date" required />
+          <button type="submit">Kaydet</button>
+        </form>
+        <p id="formMesaj" class="msg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Kayıtlı İlaçlar</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Barkod</th>
+                <th>Ad</th>
+                <th>Tür</th>
+                <th>Stok</th>
+                <th>Doz</th>
+                <th>Kısıtlı Saat</th>
+                <th>SKT</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="tabloGovde"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sade modüler JavaScript dosyaları (sıralı yükleme) -->
+    <script defer src="js/veri.js"></script>
+    <script defer src="js/arayuz.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
